@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amirbek Makhabbat - Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Amirbek Makhabbat, web-developer. Projects, skills, learning, and contact." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0d10;
+            --card: #111418;
+            --text: #e8edf2;
+            --muted: #b5c0cc;
+            --brand: #7c5cff;
+            --brand-2: #22d3ee;
+            --border: #1f2430;
+            --accent: #111c2d;
+            --shadow: 0 10px 30px rgb(0 0 0 / .35);
+            --radius: 18px;
+            --maxw: 1150px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            color: var(--text);
+            background: radial-gradient(1200px 800px at 10% -10%, #12203a 0%, transparent 60%),
+                radial-gradient(900px 600px at 100% 0%, #1b1430 0%, transparent 55%),
+                var(--bg);
+            line-height: 1.55;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--maxw);
+            margin-inline: auto;
+            padding-inline: 20px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+            background: linear-gradient(180deg, rgba(11, 13, 16, .88), rgba(11, 13, 16, .55));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: .3px;
+        }
+
+        .logo-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            display: grid;
+            place-items: center;
+            color: white;
+            box-shadow: var(--shadow);
+            font-weight: 800;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav a:hover {
+            color: var(--brand-2);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #0d1117;
+            color: var(--text);
+            box-shadow: var(--shadow);
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            color: #0b0d10;
+            font-weight: 700;
+            border: 0;
+        }
+
+        .menu-btn {
+            display: none;
+            border: 1px solid var(--border);
+            background: #0d1117;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+        }
+
+        .menu {
+            display: flex;
+        }
+
+        .hero {
+            padding: 56px 0 28px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 26px;
+            align-items: center;
+        }
+
+        .title {
+            font-size: clamp(28px, 4vw, 46px);
+            line-height: 1.1;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 22px;
+            font-size: clamp(14px, 1.6vw, 18px);
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, .02), rgba(255, 255, 255, .0));
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: var(--radius);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        section {
+            padding: 32px 0;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin: 0 0 16px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .skills {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 6px 6px 0 0;
+            font-size: 14px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--brand), transparent);
+        }
+
+        .tl-item {
+            position: relative;
+            padding-left: 16px;
+            margin: 6px 0 16px;
+        }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: -2px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 0 0 3px rgba(124, 92, 255, .15);
+        }
+
+        .projects {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .project {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .project a.btn {
+            margin-top: auto;
+        }
+
+        .courses {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .course-shot {
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            background: #0d1117;
+        }
+
+        .split-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0 40px;
+            margin-top: 16px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 1000px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .courses {
+                grid-template-columns: 1fr;
+            }
+
+            .split-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .menu {
+                display: none;
+            }
+
+            .menu.open {
+                display: flex;
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 64px;
+                background: #0b0d10;
+                border-bottom: 1px solid var(--border);
+                padding: 12px 20px;
+            }
+
+            .menu ul {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <a href="#" class="logo" aria-label="Home">
+                <span class="logo-badge">AM</span>
+                <span>Amirbek Makhabbat</span>
+            </a>
+            <nav class="menu" id="menu">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#learning">Learning</a></li>
+                </ul>
+            </nav>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <a class="btn" href="https://github.com/mkjklk08" target="_blank" rel="noreferrer">GitHub</a>
+                <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" style="color: white">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="pill">Frontend-developer • Kazakhstan</div>
+                <h1 class="title">Amirbek Makhabbat</h1>
+                <p class="subtitle">I love creating interfaces that are fast, clean, and easy to use. With JavaScript and modern CSS, I focus on making things that actually work for people—not just look good on the surface.</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a class="btn primary" href="#projects">View My Projects</a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <h3 style="margin-top:0">Latest History (JIHC)</h3>
+                <div class="timeline">
+                    <div class="tl-item">
+                        <strong>2nd course at JIHC</strong>
+                        <div class="muted">1st semester — Web‑development</div>
+                        <div class="muted">2nd semester — Frontend‑development</div>
+                    </div>
+                    <div class="tl-item muted">Always learning. Always shipping.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About & Personality</h2>
+            <div class="split-2">
+                <div class="card">
+                    <h3>Core Values</h3>
+                    <ul class="muted">
+                        <li>Discipline • Deliver on time</li>
+                        <li>Integrity • No shortcuts</li>
+                        <li>Consistency • Small daily wins</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Big Five</h3>
+                    <div class="muted">Openness: High • Conscientiousness: High • Extraversion: High • Agreeableness:
+                        Medium‑High • Neuroticism: Low</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Things I Can Do</h2>
+            <div class="grid skills">
+                <div class="card">
+                    <h3>Frontend</h3>
+                    <div class="muted">Responsive layouts, component thinking, accessibility basics.</div>
+                    <div>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3 / Flex / Grid</span>
+                        <span class="skill-tag">JavaScript (ES6+)</span>
+                        <span class="skill-tag">Animations</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Backend & Tools</h3>
+                    <div class="muted">Simple APIs, npm scripts, bundling.</div>
+                    <div>
+                        <span class="skill-tag">Fetch / REST</span>
+                        <span class="skill-tag">Git & GitHub</span>
+                        <span class="skill-tag">VS Code</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="learning">
+        <div class="container">
+            <h2 class="section-title">Learning & Goals</h2>
+            <div class="grid split-2">
+                <div class="card">
+                    <h3>What I’m learning next</h3>
+                    <p class="muted">Deepening JavaScript patterns, strengthening React fundamentals. Building 2–3 mini‑apps monthly to sharpen
+                        real‑world skills.</p>
+                </div>
+                <div class="card">
+                    <h3>What I want to master</h3>
+                    <p class="muted">Full‑stack thinking: advanced React and scalable UI systems. I aim
+                        to deliver production‑ready apps and contribute to open‑source.</p>
+                </div>
+            </div>
+
+            <div class="grid courses" style="margin-top:16px;">
+                
+                <div class="card">
+                    <h3>Latest Reads / Practice</h3>
+                    <ul class="muted">
+                        <li>MDN Web Docs — daily reference</li>
+                        <li>Frontend Mentor challenges</li>
+                        <li>JavaScript.info for fundamentals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="grid projects">
+                <div class="card project">
+                    <h3>GitHub Profile</h3>
+                    <p class="muted">Collection of study projects, experiments, and utilities.</p>
+                    <a class="btn" href="https://github.com/mkjklk08" target="_blank" rel="noreferrer">Open
+                        GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div>© <span id="year"></span> Amirbek Makhabbat. Built without nonsense.</div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const menu = document.getElementById('menu');
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => menu.classList.toggle('open'));
+        }
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
